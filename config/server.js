@@ -12,7 +12,7 @@
 module.exports = ({ env }) => ({
   // 注意 hosts 文件添加相应记录，如：127.0.0.1    localhost
   host: env('HOST', 'localhost'),
-  port: env.int('TARGETPORT', 1337),
+  port: env.int('PORT', 1337),
   // 部署环境使用 CONTEXT, 区分同一域名下不同的微服务，如：http://${host}:${port}/${url}
   url: env('CONTEXT', ''),
   admin: {
