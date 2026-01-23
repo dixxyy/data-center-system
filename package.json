@@ -113,6 +113,7 @@
     "lodash": "4.17.21"
   },
   "resolutions": {
+    "is-plain-object": "2.0.4",
     "lodash": "4.17.21",
     "property-expr": "2.0.4",
     "ssri": "8.0.1",
