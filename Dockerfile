@@ -1,18 +1,24 @@
-FROM node:14
+# Strapi v3 paling aman di Node 14
+FROM node:14-alpine
 
-WORKDIR /app
+WORKDIR /usr/src/api
 
-COPY package*.json ./
+# Copy package.json dulu biar cache build kepake
+COPY package.json ./
 
-# update npm versi kalau perlu
-RUN npm install -g npm@6
+# Install Yarn di dalam container
+RUN npm i -g yarn
 
-# install dependency project (WAJIB)
-RUN npm install
+# Install dependencies (resolutions akan kepake)
+RUN yarn install
 
+# Copy semua source code
 COPY . .
 
-RUN npm run build
+# Build Admin UI Strapi
+RUN yarn build
 
 EXPOSE 1337
-CMD ["npm", "run", "start"]
+
+# Jalankan Strapi
+CMD ["yarn", "start"]
