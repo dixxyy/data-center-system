@@ -19,7 +19,7 @@ COPY . .
 RUN npm run build
 
 # Expose port 8080
-EXPOSE 8080
+EXPOSE 1337
 
 # Start Strapi dengan env PORT
 CMD ["npm", "run", "start"]
