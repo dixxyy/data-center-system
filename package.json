@@ -14,6 +14,7 @@
     "dev": "strapi develop",
     "start": "strapi start",
     "build": "strapi build",
+    "gcp-build": "strapi build",
     "strapi": "strapi",
     "lint": "npm-run-all -p lint:code lint:css",
     "lint:code": "eslint .",
